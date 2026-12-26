@@ -56,6 +56,17 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
 
 @router.post("/signup", response_model=TenantResponse, status_code=status.HTTP_201_CREATED)
 def signup(tenant_data: TenantCreate, db: Session = Depends(get_db)):
+    reserved_admin_emails = {
+        email.strip().lower()
+        for email in os.getenv("ADMIN_EMAILS", "").split(",")
+        if email.strip()
+    }
+    if tenant_data.t_email.strip().lower() in reserved_admin_emails:
+        raise HTTPException(
+        status_code=403,
+        detail="This email cannot be registered through public signup",
+        )
+    
     existing_tenant = db.query(Tenant).filter(Tenant.t_email == tenant_data.t_email).first()
     if existing_tenant:
         raise HTTPException(status_code=400, detail="Email already registered")
