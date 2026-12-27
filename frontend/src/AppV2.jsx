@@ -14,7 +14,7 @@ function Intro({ onStart }) {
   return <main className="intro-page">
     <div className="intro-photo" aria-hidden="true" />
     <h1 className="intro-title">ApartmentHub</h1>
-    <div className="intro-credit">Arushi Shandilya<br />U25UV24T029019<br />CSE A 5th Sem</div>
+    <div className="intro-credit">Arushi Shandilya<br />U25UV24T029019<br />BTech CSE A</div>
     <button className="intro-start" onClick={onStart}>Get Started <span aria-hidden="true">→</span></button>
   </main>;
 }
